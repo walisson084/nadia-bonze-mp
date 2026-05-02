@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo</title>
+
+<link rel="stylesheet" href="css/catalogo.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+  <a href="index.html" class="btn-voltar">← Início</a>
+
+  <h2 id="titulo">Produtos</h2>
+
+  <div class="acoes">
+    <button id="btnMenu" class="btn-menu">☰ Produtos</button>
+    <a href="carrinho.html" class="btn-carrinho">🛒</a>
+  </div>
+
+</header>
+
+<!-- MENU CATEGORIAS -->
+<div id="menu-categorias" class="menu-categorias"></div>
+
+<!-- BUSCA -->
+<input type="text" id="busca" placeholder="Buscar produto...">
+
+<!-- PRODUTOS -->
+<div id="produtos" class="grid"></div>
+
+<script type="module" src="js/catalogo.js"></script>
+
+</body>
+</html>

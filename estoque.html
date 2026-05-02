@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Controle de Estoque</title>
+  <link rel="stylesheet" href="css/estoque.css">
+</head>
+
+<body>
+
+<header class="topo">
+  <a href="index.html" class="voltar">← INICIO</a>
+  <h2>📦 Controle de Estoque</h2>
+
+  <div class="busca">
+    <input type="text" id="busca" placeholder="Buscar produto...">
+    <button onclick="buscar()">Buscar</button>
+  </div>
+</header>
+
+<!-- FORM -->
+<section class="form">
+
+  <h3>Dados do Produto</h3>
+
+  <input id="nome" placeholder="Nome do produto">
+  <input id="codigo" placeholder="Código WY">
+
+  <!-- 🔥 NOVO: TIPO -->
+  <input id="tipo" placeholder="Tipo (ex: biquini, tenis)">
+
+  <!-- 🔥 CORRIGIDO: CATEGORIA -->
+  <select id="categoria">
+    <option value="">Categoria</option>
+    <option value="vestuario">Vestuário</option>
+    <option value="calcados">Calçados</option>
+    <option value="eletronicos">Eletrônicos</option>
+    <option value="outros">Outros</option>
+  </select>
+
+  <!-- TAMANHOS -->
+  <div id="tamanhos" style="display:none;">
+
+    <h4>Estoque por tamanho</h4>
+
+    <div class="tamanho-item">
+      <label><input type="checkbox" value="PP"> PP</label>
+      <input type="number" id="qtd-PP" disabled>
+    </div>
+
+    <div class="tamanho-item">
+      <label><input type="checkbox" value="P"> P</label>
+      <input type="number" id="qtd-P" disabled>
+    </div>
+
+    <div class="tamanho-item">
+      <label><input type="checkbox" value="M"> M</label>
+      <input type="number" id="qtd-M" disabled>
+    </div>
+
+    <div class="tamanho-item">
+      <label><input type="checkbox" value="G"> G</label>
+      <input type="number" id="qtd-G" disabled>
+    </div>
+
+    <div class="tamanho-item">
+      <label><input type="checkbox" value="GG"> GG</label>
+      <input type="number" id="qtd-GG" disabled>
+    </div>
+
+    <div class="tamanho-item">
+      <label><input type="checkbox" value="XG"> XG</label>
+      <input type="number" id="qtd-XG" disabled>
+    </div>
+
+  </div>
+
+  <div class="linha">
+    <input id="preco" type="number" placeholder="Preço normal">
+    <input id="promo" type="number" placeholder="Preço promocional">
+  </div>
+
+  <input type="file" id="imagem">
+  <textarea id="desc" placeholder="Descrição"></textarea>
+
+  <button class="btn" onclick="salvar()">Salvar Produto</button>
+
+</section>
+
+<!-- LISTA -->
+<section class="lista">
+  <div id="produtos" class="grid"></div>
+</section>
+
+<script type="module" src="js/estoque.js"></script>
+</body>
+</html>
