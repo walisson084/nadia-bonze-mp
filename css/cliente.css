@@ -1,0 +1,139 @@
+:root{
+  --dourado:#c9962c;
+  --dourado-claro:#e6b45c;
+  --marrom:#4a2e1f;
+  --marrom-escuro:#2e1a10;
+  --bege:#f7ecd9;
+  --branco:#fffaf2;
+}
+*{box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif;}
+body{margin:0; background:var(--bege); color:var(--marrom-escuro);}
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #d4a95c;
+  font-size: 22px;
+}
+
+.btn-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  color: #333;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.btn-voltar:hover {
+  background: #eee;
+}
+
+header{
+  background:linear-gradient(90deg,var(--marrom-escuro),var(--marrom));
+  color:var(--dourado-claro); padding:15px 25px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+header h1{margin:0; color:var(--dourado); font-size:1.4em;}
+header h1 span{color:var(--dourado-claro); font-size:0.8em; font-weight:normal;}
+header button{
+  background:var(--dourado); color:var(--marrom-escuro); border:none;
+  padding:9px 16px; border-radius:6px; font-weight:bold; cursor:pointer;
+}
+header button:hover{background:var(--dourado-claro);}
+
+.filtro-area{padding:15px 25px 0;}
+.filtro-area input{
+  width:100%; max-width:400px; padding:9px; border-radius:6px;
+  border:1px solid var(--dourado-claro);
+}
+
+#listaClientes{
+  padding:20px 25px; display:flex; flex-direction:column; gap:14px; max-width:900px; margin:0 auto;
+}
+
+.cliente-card{
+  background:var(--branco); border:1px solid var(--dourado-claro);
+  border-radius:10px; padding:16px; box-shadow:0 3px 8px rgba(74,46,31,0.1);
+}
+.cliente-topo{
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+  border-bottom:2px solid var(--dourado); padding-bottom:8px; margin-bottom:10px;
+}
+.cliente-nome{font-weight:bold; color:var(--marrom); font-size:1.1em;}
+.cliente-acoes button{
+  background:none; border:1px solid var(--dourado); border-radius:6px;
+  padding:4px 10px; cursor:pointer; font-size:0.8em; margin-left:5px;
+}
+.cliente-acoes button:hover{background:var(--dourado); color:var(--branco);}
+
+.cliente-info{font-size:0.9em; margin:3px 0;}
+.cliente-info b{color:var(--marrom);}
+
+.produto-linha{
+  display:flex; justify-content:space-between; font-size:0.88em;
+  padding:5px 0; border-bottom:1px dashed #eee;
+}
+.produto-linha small{color:#888;}
+
+.cliente-total{
+  text-align:right; font-weight:bold; color:var(--marrom); margin-top:8px; font-size:1.05em;
+}
+
+.whatsapp-link{
+  display:inline-block; margin-top:10px; background:#25D366; color:white;
+  padding:6px 12px; border-radius:6px; text-decoration:none; font-size:0.85em; font-weight:bold;
+}
+.whatsapp-link:hover{background:#1ebe57;}
+
+/* MODAL */
+.modal{
+  display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.6); align-items:center; justify-content:center; z-index:999; padding:15px;
+}
+.modal.ativo{display:flex;}
+.modal-caixa{
+  background:var(--branco); border-radius:10px; padding:22px; max-width:480px; width:100%;
+  max-height:90vh; overflow-y:auto;
+}
+.modal-caixa h2{color:var(--marrom); margin-top:0; border-bottom:2px solid var(--dourado); padding-bottom:8px;}
+.modal-caixa h3{color:var(--marrom); font-size:0.95em; margin:15px 0 5px;}
+.modal-caixa label{display:block; font-size:0.85em; color:var(--marrom); margin:8px 0 4px;}
+.modal-caixa input, .modal-caixa select{
+  width:100%; padding:8px; border-radius:6px; border:1px solid var(--dourado-claro);
+}
+.linha{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+
+#btnAddProduto{
+  width:100%; margin-top:10px; background:var(--bege); border:1px dashed var(--dourado);
+  padding:8px; border-radius:6px; cursor:pointer; font-size:0.85em;
+}
+
+#listaProdutosAdicionados .item-add{
+  display:flex; justify-content:space-between; align-items:center;
+  background:var(--bege); padding:6px 10px; border-radius:6px; margin-top:6px; font-size:0.85em;
+}
+#listaProdutosAdicionados .item-add button{
+  background:none; border:none; color:#c0392b; cursor:pointer; font-weight:bold;
+}
+
+.total-modal{
+  text-align:right; font-weight:bold; color:var(--marrom); margin-top:12px;
+  border-top:2px solid var(--dourado); padding-top:8px;
+}
+
+.botoes-modal{display:flex; gap:10px; margin-top:15px;}
+.botoes-modal button{flex:1; padding:10px; border-radius:6px; border:none; cursor:pointer; font-weight:bold;}
+#btnCancelar{background:#eee; color:var(--marrom-escuro);}
+#btnSalvar{background:var(--dourado); color:var(--marrom-escuro);}
+#btnSalvar:hover{background:var(--dourado-claro);}

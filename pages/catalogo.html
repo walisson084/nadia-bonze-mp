@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catálogo - Nadia Bronze</title>
+  <link rel="stylesheet" href="../css/catalogo.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="logo">
+    <span class="logo-nadia">Nadia</span> <span class="logo-bronze">Bronze</span>
+    <small>MODA PRAIA</small>
+  </div>
+  <nav>
+    <a href="../index.html">Início</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="catalogo.html?cat=biquines">Biquínis</a>
+    <a href="catalogo.html?cat=roupas">Roupas</a>
+    <a href="catalogo.html?cat=calcados">Calçados</a>
+    <a href="catalogo.html?cat=oculos">Óculos</a>
+  </nav>
+  <button class="btn-carrinho" onclick="window.location.href='carrinho.html'">
+    <i class="fas fa-shopping-bag"></i>
+    <span class="carrinho-badge" id="carrinhoBadge">0</span>
+  </button>
+</header>
+
+<section class="page-banner">
+  <h1>Catálogo</h1>
+  <p>Confira nossas peças exclusivas de moda praia</p>
+</section>
+
+<div class="filtros">
+  <button class="filtro-btn ativo" data-categoria="todos">Todos</button>
+  <button class="filtro-btn" data-categoria="biquines">Biquínis</button>
+  <button class="filtro-btn" data-categoria="sandalias">Sandálias</button>
+  <button class="filtro-btn" data-categoria="outros">Outros</button>
+</div>
+
+<div class="grid" id="produtosGrid">
+  <p class="carregando">Carregando produtos...</p>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-col">
+    <h3><span class="logo-nadia">Nadia</span> Bronze</h3>
+    <p>Moda praia com estilo e sofisticação.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Navegação</h4>
+    <a href="../index.html">Início</a>
+    <a href="catalogo.html">Catálogo</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contato</h4>
+    <p><i class="fab fa-whatsapp"></i> Fale via WhatsApp</p>
+    <p><i class="fas fa-map-marker-alt"></i> Uberlândia - MG</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="../js/catalogo.js"></script>
+</body>
+</html>

@@ -1,83 +1,96 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nádia Bronze Moda Praia</title>
-
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nadia Bronze – Moda Praia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/index.css"/>
 </head>
-
 <body>
 
-<!-- NAVBAR -->
-<header class="navbar">
-    <div class="nav-container">
+  <!-- ===== BOTÕES FLUTUANTES ===== -->
+  <a href="https://wa.me/5534999999999" target="_blank" class="fab-btn fab-whatsapp" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <a href="https://instagram.com/nadiabronze" target="_blank" class="fab-btn fab-instagram" aria-label="Instagram">
+    <i class="fab fa-instagram"></i>
+  </a>
 
-        <!-- LOGO / NOME -->
-        <div class="logo-text">Nádia Bronze Moda Praia</div>
-
-        <!-- MENU -->
-        <nav class="menu">
-            <!-- DROPDOWN DINÂMICO -->
-            <div class="dropdown">
-                <button class="dropbtn">Produtos ▾</button>
-                
-                <div class="dropdown-content" id="menu-produtos">
-                </div>
-            </div>
-        </nav>
-
-        <!-- AÇÕES -->
-        <div class="acoes">
-            <a href="pedidos.html" class="btn-pedidos">Pedidos</a>
-            <a href="carrinho.html" class="carrinho">
-                🛒
-                 <span class="contador">0</span>
-            </a>
-        </div>
-
-    </div>
-</header>
-
-<!-- HERO -->
-<section class="hero">
-
-    <img src="img/imagem desck 2.png" class="bg">
-
-    <div class="overlay"></div>
-
-    <!-- REDES -->
-    <div class="redes">
-
-    <!-- INSTAGRAM -->
-     <a href="https://www.instagram.com/nadiabronzemodapraia?igsh=MTZ0YW9paHM1cnUxdA==" target="_blank">
-        <img src="img/instagram.jpg" alt="Instagram">
-     </a>
-
-    <!-- WHATSAPP -->
-    <a href="https://wa.me/553497688776" target="_blank">
-        <img src="img/nadiabronze.jpg" alt="WhatsApp">
-    </a>
-
-</div>
-
-</section>
-
-<!-- RODAPÉ -->
-<footer class="rodape">
-    <div class="rodape-conteudo">
-
-        <a href="https://seusite.com" target="_blank">
-            <img src="img/tecnolog.ia.png" class="logo-rodape" alt="Tecnolog.IA">
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <div class="logo-wrapper">
+        <a href="index.html" class="logo">
+          <span class="logo-nadia">Nadia</span>
+          <span class="logo-bronze">Bronze</span>
         </a>
+        <span class="logo-sub">Moda Praia</span>
+        <a href="pages/dashboard.html" class="btn-admin">Admin</a>
+      </div>
 
-        <div class="texto-rodape">
-            <p>© 2026 - Nádia Bronze MP</p>
+      <nav class="nav" id="nav">
+        <div class="nav-dropdown" id="navDropdown">
+          <button class="nav-link dropdown-toggle" id="dropdownToggle" type="button">
+            Produtos <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="dropdown-menu">
+            <a href="pages/catalogo.html?cat=biquines"  class="dropdown-item"><i class="fas fa-water"></i> Biquínes</a>
+            <a href="pages/catalogo.html?cat=roupas"    class="dropdown-item"><i class="fas fa-tshirt"></i> Roupas</a>
+            <a href="pages/catalogo.html?cat=calcados"  class="dropdown-item"><i class="fas fa-shoe-prints"></i> Calçados</a>
+            <a href="pages/catalogo.html?cat=chinelos"  class="dropdown-item"><i class="fas fa-walking"></i> Chinelos</a>
+            <a href="pages/catalogo.html?cat=sandalias" class="dropdown-item"><i class="fas fa-shoe-prints"></i> Sandálias</a>
+            <a href="pages/catalogo.html?cat=oculos"    class="dropdown-item"><i class="fas fa-glasses"></i> Óculos</a>
+            <a href="pages/catalogo.html?cat=outros"    class="dropdown-item"><i class="fas fa-star"></i> Outros</a>
+          </div>
         </div>
 
+        <a href="pages/agendas.html" class="nav-link nav-agendas">
+          <i class="fas fa-calendar-days"></i> Agendas
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-cart" onclick="window.location.href='pages/carrinho.html'" aria-label="Carrinho">
+          <i class="fas fa-cart-shopping"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="btn-menu" id="btnMenu" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
     </div>
-</footer>
-<script type="module" src="js/script.js"></script>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">
+        Estilo que brilha<br>
+        <span>sob o sol</span>
+      </h1>
+    </div>
+
+    <footer class="hero-footer">
+      <a href="https://seusite.com.br" target="_blank" rel="noopener noreferrer">
+        <img src="img/tecnolog.ia.png" alt="Tecnolog.IA" />
+      </a>
+      <p>© 2026 <strong>Nadia Bronze MP</strong></p>
+    </footer>
+  </section>
+
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/firebase-config.js"></script>
+  <script src="js/utils.js"></script>
+  <script type="module" src="js/home.js"></script>
+  <script src="js/cart-counter.js"></script>
+  <script src="js/index.js"></script>
+
 </body>
 </html>

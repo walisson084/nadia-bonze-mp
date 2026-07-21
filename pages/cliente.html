@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Clientes - Nadia Bronze</title>
+<link rel="stylesheet" href="../css/cliente.css">
+<script type="module" src="cliente.js"></script>
+</head>
+<body>
+
+<header>
+    <a href="dashboard.html" class="btn-voltar">↩️ <span class="text">Voltar</span></a>
+  <h1>Nadia Bronze <span>| Clientes</span></h1>
+  <button id="btnNovoCliente">+ Novo Cliente</button>
+    <div class="page-header">
+  <h1>Produtos</h1>
+</div>
+</header>
+
+<div class="filtro-area">
+  <input type="text" id="buscaCliente" placeholder="Buscar por nome ou telefone...">
+</div>
+
+<div id="listaClientes"></div>
+
+<!-- MODAL CADASTRO / EDIÇÃO -->
+<div id="modalCliente" class="modal">
+  <div class="modal-caixa">
+    <h2 id="tituloModal">Novo Cliente</h2>
+
+    <form id="formCliente">
+      <input type="hidden" id="clienteId">
+
+      <label>Nome completo</label>
+      <input type="text" id="nome" required>
+
+      <label>Telefone / WhatsApp</label>
+      <input type="tel" id="telefone" placeholder="(34) 99999-9999" required>
+
+      <label>Endereço</label>
+      <input type="text" id="endereco" placeholder="Rua, número, bairro" required>
+
+      <label>Cidade</label>
+      <input type="text" id="cidade" value="Ituiutaba" required>
+
+      <hr>
+      <h3>Produto comprado</h3>
+
+      <label>Nome do produto</label>
+      <input type="text" id="produtoNome" placeholder="Ex: Biquíni Ripple - M">
+
+      <div class="linha">
+        <div>
+          <label>Valor (R$)</label>
+          <input type="number" id="produtoValor" step="0.01" min="0">
+        </div>
+        <div>
+          <label>Código de pagamento</label>
+          <input type="text" id="codigoPagamento" placeholder="Ex: TXN123456">
+        </div>
+      </div>
+
+      <label>Forma de pagamento</label>
+      <select id="formaPagamento">
+        <option value="pix">Pix</option>
+        <option value="cartao">Cartão</option>
+        <option value="dinheiro">Dinheiro</option>
+      </select>
+
+      <button type="button" id="btnAddProduto">+ Adicionar produto à lista</button>
+
+      <div id="listaProdutosAdicionados"></div>
+
+      <div class="total-modal">Total: R$ <span id="totalModal">0,00</span></div>
+
+      <div class="botoes-modal">
+        <button type="button" id="btnCancelar">Cancelar</button>
+        <button type="submit" id="btnSalvar">Salvar Cliente</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

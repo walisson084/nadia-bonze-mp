@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financeiro - Nadia Bronze</title>
+<link rel="stylesheet" href="../css/financeiro.css">
+</head>
+<body>
+
+  <header class="page-header">
+    <a href="dashboard.html" class="btn-voltar">↩️ <span class="text">Voltar</span></a>
+    <h1>Financeiro</h1>
+  </header>
+
+  <main class="container">
+
+    <!-- Resumo geral -->
+    <section class="resumo">
+      <div class="card resumo-item">
+        <span class="label">Faturamento Total</span>
+        <span class="valor" id="totalFaturamento">R$ 0,00</span>
+      </div>
+      <div class="card resumo-item">
+        <span class="label">Custo Total</span>
+        <span class="valor custo" id="totalCusto">R$ 0,00</span>
+      </div>
+      <div class="card resumo-item destaque">
+        <span class="label">Lucro Real</span>
+        <span class="valor lucro" id="totalLucro">R$ 0,00</span>
+      </div>
+    </section>
+
+    <!-- Adicionar novo produto -->
+    <section class="card add-produto">
+      <h2>Adicionar Produto</h2>
+      <div class="form-linha">
+        <input type="text" id="novoNome" placeholder="Nome do produto (ex: Biquíni Anitta)">
+        <input type="number" id="novoPreco" placeholder="Preço de venda (R$)" step="0.01" min="0">
+        <input type="number" id="novoCusto" placeholder="Custo unitário (R$)" step="0.01" min="0">
+        <button id="btnAddProduto">+ Adicionar</button>
+      </div>
+    </section>
+
+    <!-- Lista de produtos -->
+    <section class="produtos-lista" id="listaProdutos">
+      <!-- Produtos serão inseridos aqui via JS -->
+    </section>
+
+  </main>
+
+<script type="module" src="../js/firebase-config.js"></script>
+<script src="../js/utils.js"></script>
+<script type="module" src="financeiro.js"></script>
+</body>
+</html>
+

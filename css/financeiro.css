@@ -1,0 +1,227 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f7f3ee;
+  margin: 0;
+  color: #333;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #d4a95c;
+  font-size: 22px;
+}
+
+.btn-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  color: #333;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid #ddd;
+}
+
+.btn-voltar:hover {
+  background: #eee;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* Resumo geral */
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.resumo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+}
+
+.resumo-item .label {
+  font-size: 13px;
+  color: #888;
+}
+
+.resumo-item .valor {
+  font-size: 22px;
+  font-weight: 700;
+  color: #333;
+}
+
+.resumo-item .valor.custo {
+  color: #c0392b;
+}
+
+.resumo-item .valor.lucro {
+  color: #27ae60;
+}
+
+.resumo-item.destaque {
+  border: 2px solid #27ae60;
+}
+
+/* Formulário adicionar produto */
+.add-produto {
+  margin-bottom: 24px;
+}
+
+.add-produto h2 {
+  margin-top: 0;
+  font-size: 17px;
+  color: #d4a95c;
+}
+
+.form-linha {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-linha input {
+  flex: 1;
+  min-width: 150px;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.form-linha button {
+  background: #d4a95c;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.form-linha button:hover {
+  background: #c0954a;
+}
+
+/* Lista de produtos */
+.produtos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.produto-item {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.produto-nome {
+  font-weight: 600;
+  color: #333;
+}
+
+.produto-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.produto-campo label {
+  font-size: 11px;
+  color: #999;
+  text-transform: uppercase;
+}
+
+.produto-campo input {
+  width: 80px;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.qtd-controle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qtd-controle button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #d4a95c;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.qtd-controle button:hover {
+  background: #c0954a;
+}
+
+.qtd-controle span {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.produto-lucro {
+  font-weight: 700;
+  color: #27ae60;
+  text-align: right;
+}
+
+.btn-remover {
+  background: none;
+  border: none;
+  color: #c0392b;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+@media (max-width: 700px) {
+  .resumo {
+    grid-template-columns: 1fr;
+  }
+  .produto-item {
+    grid-template-columns: 1fr 1fr;
+  }
+}

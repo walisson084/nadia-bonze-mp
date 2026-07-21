@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Nadia Bronze</title>
+<link rel="stylesheet" href="../css/dashboard.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="logo"><i class="fas fa-sun"></i> <span class="text">Nadia Bronze</span></div>
+    <nav>
+      <a href="dashboard.html" class="active"><i class="fas fa-chart-line"></i> <span class="text">Dashboard</span></a>
+      <a href="produtos.html"><i class="fas fa-box"></i> <span class="text">Produtos</span></a>
+      <a href="clientes.html"><i class="fas fa-users"></i> <span class="text">Clientes</span></a>
+      <a href="financeiro.html"><i class="fas fa-dollar-sign"></i> <span class="text">Financeiro</span></a>
+      <a href="configuracoes.html"><i class="fas fa-cog"></i> <span class="text">Configurações</span></a>
+    </nav>
+    <div class="logout">
+      <span id="adminEmail"></span>
+      <button id="btnLogout"><i class="fas fa-sign-out-alt"></i> <span class="text">Sair</span></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Visão geral da loja</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon-box"><i class="fas fa-shopping-bag"></i></div>
+        <div class="label">Pedidos Hoje</div>
+        <div class="value" id="pedidosHoje">0</div>
+      </div>
+      <div class="card">
+        <div class="icon-box"><i class="fas fa-dollar-sign"></i></div>
+        <div class="label">Faturamento Hoje</div>
+        <div class="value" id="faturamentoHoje">R$ 0,00</div>
+      </div>
+      <div class="card">
+        <div class="icon-box"><i class="fas fa-clock"></i></div>
+        <div class="label">Pedidos Pendentes</div>
+        <div class="value" id="pedidosPendentes">0</div>
+      </div>
+      <div class="card">
+        <div class="icon-box"><i class="fas fa-users"></i></div>
+        <div class="label">Total de Clientes</div>
+        <div class="value" id="totalClientes">0</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><i class="fas fa-list"></i> Últimos Pedidos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Produto(s)</th>
+              <th>Valor</th>
+              <th>Status</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaPedidos">
+            <tr><td colspan="5" class="loading-row"><i class="fas fa-circle-notch fa-spin"></i> Carregando pedidos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>

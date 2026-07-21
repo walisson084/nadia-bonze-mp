@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro de Produtos - Nadia Bronze</title>
+<link rel="stylesheet" href="../css/produtos.css">
+</head>
+<body>
+
+<h1>Cadastro de Produtos</h1>
+
+<form id="formProduto">
+  <label>Imagem do Produto</label>
+  <div id="areaImagem">
+    <img id="previewImagem" src="" alt="" style="display:none;">
+    <span id="placeholderImagem">Clique para selecionar imagem</span>
+  </div>
+  <input type="file" id="inputImagem" accept="image/*" style="display:none;">
+
+  <label>Nome do Produto</label>
+  <input type="text" id="nome" required>
+
+  <label>Categoria</label>
+  <select id="categoria" required>
+    <option value="">Selecione</option>
+    <option value="Vestuário">Vestuário</option>
+    <option value="Calçado">Calçado</option>
+    <option value="Outros">Outros</option>
+  </select>
+
+  <label>Tipo</label>
+  <input type="text" id="tipo" placeholder="Ex: Biquíni, Sandália, Vestido..." required>
+
+  <label>Valor Real (R$)</label>
+  <input type="number" step="0.01" id="valorReal" required>
+
+  <label>Valor Promocional (R$)</label>
+  <input type="number" step="0.01" id="valorPromo">
+
+  <label>Data Início Promoção</label>
+  <input type="date" id="dataInicio">
+
+  <label>Data Fim Promoção</label>
+  <input type="date" id="dataFim">
+
+  <label>Descrição</label>
+  <textarea id="descricao"></textarea>
+
+  <label>Estoque</label>
+  <div id="camposEstoque"></div>
+
+  <button type="submit">Salvar Produto</button>
+</form>
+
+<h2>Produtos Cadastrados</h2>
+<table>
+  <thead>
+    <tr><th>Imagem</th><th>Nome</th><th>Categoria</th><th>Tipo</th><th>Preço</th><th>Ações</th></tr>
+  </thead>
+  <tbody id="listaProdutos"></tbody>
+</table>
+
+<script type="module" src="../js/produtos.js"></script>
+</body>
+</html>

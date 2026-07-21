@@ -1,0 +1,514 @@
+/* ===================== VARIÁVEIS ===================== */
+:root {
+  --gold:        #C9A84C;
+  --gold-light:  #E8C97A;
+  --gold-dark:   #A07830;
+  --brown:       #6B3F1F;
+  --brown-light: #A0622A;
+  --brown-dark:  #3E1F0A;
+  --cream:       #FDF6EC;
+  --cream-dark:  #F2E4C8;
+  --white:       #FFFFFF;
+  --gray:        #888;
+  --text:        #2C1A0E;
+  --shadow:      0 4px 24px rgba(0,0,0,0.10);
+  --radius:      12px;
+  --transition:  0.3s ease;
+  --header-h:    80px;
+}
+
+/* ===================== RESET ===================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+/* ===================== BOTÕES ===================== */
+.btn-primary {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--white);
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+}
+.btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); }
+
+/* ===================== HEADER ===================== */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: transparent;
+  transition: background var(--transition), padding var(--transition);
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+}
+.header.scrolled {
+  background: var(--brown-dark);
+  box-shadow: var(--shadow);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Logo */
+.logo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+.logo { display: flex; align-items: baseline; gap: 6px; }
+.logo-nadia {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--gold-light);
+  font-weight: 700;
+}
+.logo-bronze {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--white);
+  font-weight: 400;
+}
+.logo-sub {
+  font-size: 0.65rem;
+  color: var(--gold-light);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.btn-admin {
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+.btn-admin:hover { color: var(--gold); }
+
+/* Nav */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-link {
+  color: var(--cream);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  padding: 0;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: var(--transition);
+}
+.nav-link:hover::after { width: 100%; }
+.nav-link:hover { color: var(--gold-light); }
+
+/* Botão Agendas */
+.nav-agendas {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 7px 18px;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.nav-agendas::after { display: none; }
+.nav-agendas:hover {
+  background: var(--gold);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+.nav-agendas i { font-size: 0.82rem; }
+
+/* Header actions */
+.header-actions { display: flex; align-items: center; gap: 16px; }
+
+.btn-cart {
+  position: relative;
+  background: none;
+  border: none;
+  color: var(--cream);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: var(--transition);
+  padding: 4px;
+}
+.btn-cart:hover { color: var(--gold); transform: scale(1.1); }
+
+.cart-count {
+  position: absolute;
+  top: -6px; right: -8px;
+  background: var(--gold);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Botão hamburguer — oculto no desktop, visível no mobile via media query */
+.btn-menu {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--cream);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 1100;
+}
+
+/* ===================== DROPDOWN ===================== */
+.nav-dropdown { position: relative; }
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dropdown-toggle i {
+  font-size: 0.7rem;
+  transition: transform 0.3s ease;
+}
+.nav-dropdown.open .dropdown-toggle i { transform: rotate(180deg); }
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  background: #1a0a02;
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 14px;
+  padding: 10px;
+  min-width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.nav-dropdown.open .dropdown-menu {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--cream-dark);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+.dropdown-item i {
+  color: var(--gold);
+  width: 16px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+.dropdown-item:hover {
+  background: rgba(201,168,76,0.15);
+  color: var(--gold-light);
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  min-height: 100vh;
+  background-image: url('../img/imagem desck 2.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(62,31,10,0.45) 0%,
+    rgba(107,63,31,0.30) 50%,
+    rgba(160,120,48,0.20) 100%
+  );
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 70%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding-top: calc(var(--header-h) + 48px);
+  padding-bottom: 80px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.hero-title span { color: var(--gold-light); }
+
+.hero-desc {
+  color: var(--cream-dark);
+  font-size: 1.1rem;
+  margin-bottom: 36px;
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* ===================== HERO FOOTER ===================== */
+.hero-footer {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  z-index: 3;
+}
+.hero-footer p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.75);
+  margin: 0;
+}
+.hero-footer strong { color: rgba(255,255,255,0.90); }
+.hero-footer img {
+  height: 28px;
+  width: auto;
+  opacity: 0.7;
+  filter: brightness(1.2);
+}
+
+/* ===================== TOAST ===================== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--brown-dark);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 9999;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===================== BOTÕES FLUTUANTES ===================== */
+.fab-btn {
+  position: fixed;
+  bottom: 28px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: white;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  z-index: 9000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.fab-btn:hover {
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.30);
+}
+.fab-whatsapp { right: 24px; background: #25D366; }
+.fab-instagram {
+  left: 24px;
+  background: radial-gradient(circle at 30% 110%, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+/* ===================== RESPONSIVO ===================== */
+@media (max-width: 768px) {
+  :root { --header-h: 64px; }
+
+  /* Mostra o botão hamburguer */
+  .btn-menu { display: flex; align-items: center; justify-content: center; }
+
+  .hero {
+    background-image: url('../img/NADIA MOBILE.png');
+    background-position: center top;
+    min-height: 100svh;
+    align-items: flex-start;
+  }
+
+  .hero-content {
+    padding-top: calc(var(--header-h) + 16px);
+    padding-bottom: 60px;
+  }
+
+  .hero-title { font-size: clamp(1.8rem, 7vw, 2.8rem); }
+
+  .logo-nadia,
+  .logo-bronze { font-size: 1.2rem; }
+  .logo-sub { font-size: 0.55rem; }
+
+  /* Nav escondido por padrão, aparece como painel ao abrir */
+  .nav {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    background: var(--brown-dark);
+    padding: 16px 20px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  }
+  .nav.open {
+    max-height: 500px;
+    opacity: 1;
+    padding: 16px 20px 20px;
+  }
+
+  .nav-dropdown { width: 100%; }
+  .dropdown-toggle { width: 100%; justify-content: space-between; padding: 10px 0; }
+
+  .nav-link { font-size: 0.95rem; width: 100%; padding: 8px 0; }
+
+  .nav-agendas {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.85rem;
+    padding: 10px 12px;
+    margin-top: 6px;
+  }
+
+  /* Dropdown de produtos dentro do menu mobile — vira lista estática, não flutuante */
+  .dropdown-menu {
+    position: static;
+    top: auto;
+    left: auto;
+    transform: none;
+    background: rgba(0,0,0,0.2);
+    border: none;
+    box-shadow: none;
+    max-height: 0;
+    padding: 0 8px;
+    opacity: 1;
+    pointer-events: none;
+    overflow: hidden;
+    transition: max-height 0.25s ease, padding 0.25s ease;
+  }
+  .nav-dropdown.open .dropdown-menu {
+    max-height: 400px;
+    padding: 8px 8px 8px 16px;
+    pointer-events: all;
+    transform: none;
+  }
+  .dropdown-item { justify-content: flex-start; font-size: 0.85rem; }
+
+  .btn-cart { font-size: 1.2rem; }
+
+  .fab-btn { width: 44px; height: 44px; font-size: 1.2rem; bottom: 16px; }
+  .fab-whatsapp { right: 12px; }
+  .fab-instagram { left: 12px; }
+
+  .hero-footer { padding: 10px 16px; }
+  .hero-footer p { font-size: 0.68rem; }
+}
+
+@media (max-width: 480px) {
+  :root { --header-h: 58px; }
+
+  .logo-nadia,
+  .logo-bronze { font-size: 1rem; }
+  .logo-sub { font-size: 0.5rem; letter-spacing: 1px; }
+
+  .hero-content {
+    padding-top: calc(var(--header-h) + 12px);
+  }
+
+  .hero-title { font-size: 1.6rem; }
+
+  .fab-btn { width: 40px; height: 40px; font-size: 1.1rem; bottom: 14px; }
+  .fab-whatsapp { right: 10px; }
+  .fab-instagram { left: 10px; }
+}
+
+@media (max-width: 360px) {
+  .logo-nadia,
+  .logo-bronze { font-size: 0.9rem; }
+  .logo-sub { display: none; }
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carrinho - Nadia Bronze</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="../index.html" class="logo-wrapper">
+      <div class="logo">
+        <span class="logo-nadia">Nadia</span>
+        <span class="logo-bronze">Bronze</span>
+      </div>
+      <span class="logo-sub">Moda Praia</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="../index.html" class="nav-link">Início</a>
+      <a href="catalogo.html" class="nav-link">Catálogo</a>
+      <a href="catalogo.html?categoria=biquinis" class="nav-link">Biquínis</a>
+      <a href="catalogo.html?categoria=roupas" class="nav-link">Roupas</a>
+      <a href="catalogo.html?categoria=calcados" class="nav-link">Calçados</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn-menu" id="btnMenu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-content">
+    <h1>Seu Carrinho</h1>
+    <p>Revise seus produtos antes de finalizar</p>
+  </div>
+</section>
+
+<div class="container">
+
+  <div class="cart-empty" id="cartEmpty" style="display:none;">
+    <i class="fas fa-shopping-bag"></i>
+    <h3>Seu carrinho está vazio</h3>
+    <p>Adicione produtos para continuar</p>
+    <a href="catalogo.html" class="btn-primary">Ver catálogo</a>
+  </div>
+
+  <div class="cart-layout" id="cartLayout" style="display:none;">
+    <div class="cart-items" id="cartItems"></div>
+
+    <aside class="cart-summary">
+      <h3>Resumo do Pedido</h3>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="summarySubtotal">R$ 0,00</span>
+      </div>
+      <div class="summary-row" id="freteRow" style="display:none;">
+        <span id="freteLabel">Frete</span>
+        <span id="summaryFrete">R$ 0,00</span>
+      </div>
+
+      <div class="frete-calc">
+        <label class="campo-label">Tipo de entrega</label>
+        <select id="tipoEntrega" onchange="onTipoEntregaChange()">
+          <option value="">Selecione...</option>
+          <option value="RETIRAR">Retirar na loja</option>
+          <option value="PAC">PAC (Correios)</option>
+          <option value="SEDEX">SEDEX (Correios)</option>
+        </select>
+
+        <div id="cepWrapper" class="frete-input-row" style="display:none;">
+          <input type="text" id="cepInput" placeholder="Digite seu CEP" maxlength="9" />
+          <button class="btn-frete" onclick="calcularFrete()">Calcular</button>
+        </div>
+
+        <div id="freteResult" class="frete-result" style="display:none;"></div>
+      </div>
+
+      <div class="summary-total">
+        <span>Total</span>
+        <span id="summaryTotal">R$ 0,00</span>
+      </div>
+
+      <div class="checkout-btns">
+        <button class="btn-whatsapp" onclick="checkoutWhatsApp()">
+          <i class="fab fa-whatsapp"></i> Finalizar via WhatsApp
+        </button>
+        <button class="btn-primary" onclick="checkoutMP()">
+          <i class="fas fa-credit-card"></i> Pagar Online (Cartão/Pix)
+        </button>
+      </div>
+
+      <a href="catalogo.html" class="link-continuar">
+        <i class="fas fa-arrow-left"></i> Continuar comprando
+      </a>
+    </aside>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="logo">
+        <span class="logo-nadia">Nadia</span>
+        <span class="logo-bronze">Bronze</span>
+      </div>
+      <p>Moda praia com estilo e sofisticação. Bronzeamento artificial e acessórios de verão.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navegação</h4>
+      <a href="../index.html">Início</a>
+      <a href="catalogo.html">Catálogo</a>
+    </div>
+    <div class="footer-contact">
+      <h4>Contato</h4>
+      <p><i class="fab fa-whatsapp"></i> Fale via WhatsApp</p>
+      <p><i class="fas fa-map-marker-alt"></i> Uberlândia - MG</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Nadia Bronze - Moda Praia. Todos os direitos reservados.
+    <a href="admin.html" class="btn-admin">Admin</a>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="modalCliente">
+  <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+  <h3>Finalizar Pedido</h3>
+  <p class="modal-sub">Preencha seus dados para continuar</p>
+
+  <div class="form-group">
+    <label>Nome completo</label>
+    <input type="text" id="clienteNome" placeholder="Seu nome" />
+  </div>
+  <div class="form-group">
+    <label>WhatsApp</label>
+    <input type="text" id="clienteTel" placeholder="(34) 99999-9999" />
+  </div>
+  <div class="form-group">
+    <label>CEP</label>
+    <input type="text" id="clienteCep" placeholder="CEP" />
+  </div>
+  <div class="form-group">
+    <label>Endereço</label>
+    <input type="text" id="clienteEnd" placeholder="Rua, número, bairro" />
+  </div>
+  <div class="form-group">
+    <label>Complemento (opcional)</label>
+    <input type="text" id="clienteComp" placeholder="Apto, casa, ponto de referência" />
+  </div>
+
+  <div class="modal-actions">
+    <button class="btn-whatsapp" id="modalBtnWpp" onclick="enviarWhatsApp()">
+      <i class="fab fa-whatsapp"></i> Enviar Pedido
+    </button>
+    <button class="btn-primary" id="modalBtnMP" onclick="gerarPagamentoMP()" style="display:none;">
+      <i class="fas fa-credit-card"></i> Ir para Pagamento
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  document.getElementById('btnMenu').addEventListener('click', () => {
+    document.getElementById('nav').classList.toggle('open');
+  });
+</script>
+<script src="../js/carrinho.js"></script>
+</body>
+</html>
