@@ -1,67 +1,54 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Catálogo - Nadia Bronze</title>
-  <link rel="stylesheet" href="../css/catalogo.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo - Nadia Bronze</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../css/catalogo.css">
 </head>
 <body>
+
 <header class="site-header">
-  <div class="logo">
+  <a href="../index.html" class="logo">
     <span class="logo-nadia">Nadia</span> <span class="logo-bronze">Bronze</span>
     <small>MODA PRAIA</small>
-  </div>
-  <nav>
-    <a href="../index.html">Início</a>
-    <a href="catalogo.html">Catálogo</a>
-    <a href="catalogo.html?cat=biquines">Biquínis</a>
-    <a href="catalogo.html?cat=roupas">Roupas</a>
-    <a href="catalogo.html?cat=calcados">Calçados</a>
-    <a href="catalogo.html?cat=oculos">Óculos</a>
+  </a>
+  <button class="menu-mobile-toggle" id="menuMobileToggle"><i class="fas fa-bars"></i></button>
+  <nav id="navMenu">
+    <div class="dropdown">
+      <button class="dropdown-toggle">Produtos <i class="fas fa-chevron-down"></i></button>
+      <div class="dropdown-menu" id="dropdownMenu">
+        <a href="catalogo.html?categoria=biquinis">Biquínis</a>
+        <a href="catalogo.html?categoria=maios">Maiôs</a>
+        <a href="catalogo.html?categoria=saidas-de-praia">Saídas de Praia</a>
+        <a href="catalogo.html?categoria=sandalias">Sandálias</a>
+        <a href="catalogo.html?categoria=acessorios">Acessórios</a>
+        <a href="catalogo.html">Ver Todos os Produtos</a>
+      </div>
+    </div>
   </nav>
   <button class="btn-carrinho" onclick="window.location.href='carrinho.html'">
-    <i class="fas fa-shopping-bag"></i>
-    <span class="carrinho-badge" id="carrinhoBadge">0</span>
+    <i class="fas fa-shopping-bag"></i><span class="carrinho-badge" id="carrinhoBadge">0</span>
   </button>
 </header>
 
-<section class="page-banner">
+<section class="catalogo-intro">
   <h1>Catálogo</h1>
-  <p>Confira nossas peças exclusivas de moda praia</p>
+  <p>Confira nossas peças exclusivas e mais vendidas</p>
 </section>
 
-<div class="filtros">
-  <button class="filtro-btn ativo" data-categoria="todos">Todos</button>
-  <button class="filtro-btn" data-categoria="biquines">Biquínis</button>
-  <button class="filtro-btn" data-categoria="sandalias">Sandálias</button>
-  <button class="filtro-btn" data-categoria="outros">Outros</button>
-</div>
-
-<div class="grid" id="produtosGrid">
+<section class="grid-produtos" id="gridProdutos">
   <p class="carregando">Carregando produtos...</p>
-</div>
-
-<footer class="site-footer">
-  <div class="footer-col">
-    <h3><span class="logo-nadia">Nadia</span> Bronze</h3>
-    <p>Moda praia com estilo e sofisticação.</p>
-  </div>
-  <div class="footer-col">
-    <h4>Navegação</h4>
-    <a href="../index.html">Início</a>
-    <a href="catalogo.html">Catálogo</a>
-  </div>
-  <div class="footer-col">
-    <h4>Contato</h4>
-    <p><i class="fab fa-whatsapp"></i> Fale via WhatsApp</p>
-    <p><i class="fas fa-map-marker-alt"></i> Uberlândia - MG</p>
-  </div>
-</footer>
+</section>
 
 <div class="toast" id="toast"></div>
 
-<script type="module" src="../js/catalogo.js"></script>
+<footer class="site-footer">
+  <p>Nadia Bronze — Moda Praia • Uberlândia - MG</p>
+  <small>&copy; 2026 Todos os direitos reservados.</small>
+</footer>
+
+<script src="../js/catalogo.js"></script>
 </body>
 </html>

@@ -1,24 +1,7 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import {
-  getFirestore, collection, addDoc, getDocs, doc,
-  updateDoc, deleteDoc, orderBy, query
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-// >>> mesmas credenciais do produtos.js <<<
-const firebaseConfig = {
-  apiKey: "SUA_API_KEY",
-  authDomain: "SEU_PROJETO.firebaseapp.com",
-  projectId: "SEU_PROJETO",
-  storageBucket: "SEU_PROJETO.appspot.com",
-  messagingSenderId: "SEU_ID",
-  appId: "SEU_APP_ID"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+import { db, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy } from "./firebase-config.js";
 
 let clientes = [];
-let produtosTemp = []; // produtos sendo adicionados no modal atual
+let produtosTemp = [];
 
 document.addEventListener('DOMContentLoaded', () => {
   carregarClientes();
@@ -157,6 +140,10 @@ async function salvarCliente(e){
 
   const id = document.getElementById('clienteId').value;
 
+  if(produtosTemp.length === 0){
+    if(!confirm('Nenhum produto adicionado a este cliente. Salvar assim mesmo?')) return;
+  }
+
   const dados = {
     nome: document.getElementById('nome').value,
     telefone: document.getElementById('telefone').value,
@@ -166,21 +153,30 @@ async function salvarCliente(e){
     criadoEm: id ? clientes.find(c => c.id === id).criadoEm : Date.now()
   };
 
-  if(id){
-    await updateDoc(doc(db, "clientes", id), dados);
-  } else {
-    await addDoc(collection(db, "clientes"), dados);
+  try {
+    if(id){
+      await updateDoc(doc(db, "clientes", id), dados);
+    } else {
+      await addDoc(collection(db, "clientes"), dados);
+    }
+    fecharModal();
+    carregarClientes();
+  } catch(err){
+    console.error('Erro ao salvar cliente:', err);
+    alert('Erro ao salvar cliente. Tente novamente.');
   }
-
-  fecharModal();
-  carregarClientes();
 }
 
 /* ================== EXCLUIR ================== */
 window.excluirCliente = async function(id){
   if(!confirm('Tem certeza que deseja excluir este cliente?')) return;
-  await deleteDoc(doc(db, "clientes", id));
-  carregarClientes();
+  try {
+    await deleteDoc(doc(db, "clientes", id));
+    carregarClientes();
+  } catch(err){
+    console.error('Erro ao excluir cliente:', err);
+    alert('Erro ao excluir cliente. Tente novamente.');
+  }
 };
 
 /* ================== FILTRO ================== */

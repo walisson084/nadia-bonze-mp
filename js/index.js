@@ -25,6 +25,7 @@ if (btnMenu && nav) {
     const icon = btnMenu.querySelector('i');
     icon.classList.toggle('fa-bars');
     icon.classList.toggle('fa-times');
+    dropdown?.classList.remove('open'); // 👈 adicionar
   });
 }
 

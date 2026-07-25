@@ -4,13 +4,18 @@ import { collection, query, where, limit, getDocs } from "https://www.gstatic.co
 async function carregarDestaques() {
   const grid = document.getElementById("gridDestaques");
 
+  if (!grid) {
+    console.error("Elemento #gridDestaques não encontrado no HTML.");
+    return;
+  }
+
   try {
     const produtosRef = collection(db, "produtos");
     const q = query(produtosRef, where("destaque", "==", true), limit(8));
     const snapshot = await getDocs(q);
 
     if (snapshot.empty) {
-      grid.innerHTML = "<p>Nenhum produto em destaque no momento.</p>";
+      grid.innerHTML = "<p class='sem-produtos'>Nenhum produto em destaque no momento.</p>";
       return;
     }
 
@@ -20,9 +25,9 @@ async function carregarDestaques() {
       const card = document.createElement("div");
       card.classList.add("card-produto");
       card.innerHTML = `
-        <img src="${produto.imagem}" alt="${produto.nome}">
-        <h3>${produto.nome}</h3>
-        <p class="preco">R$ ${Number(produto.preco).toFixed(2)}</p>
+        <img src="${produto.imagem || 'img/placeholder.png'}" alt="${produto.nome || 'Produto'}">
+        <h3>${produto.nome || 'Produto sem nome'}</h3>
+        <p class="preco">R$ ${Number(produto.preco || 0).toFixed(2)}</p>
         <button class="btn-add-carrinho" data-id="${doc.id}">Adicionar</button>
       `;
       grid.appendChild(card);
@@ -34,7 +39,7 @@ async function carregarDestaques() {
 
   } catch (erro) {
     console.error("Erro ao carregar produtos:", erro);
-    grid.innerHTML = "<p>Erro ao carregar produtos. Tente novamente.</p>";
+    grid.innerHTML = "<p class='erro-msg'>Erro ao carregar produtos. Tente novamente.</p>";
   }
 }
 

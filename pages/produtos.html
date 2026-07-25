@@ -2,64 +2,137 @@
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<title>Cadastro de Produtos - Nadia Bronze</title>
+<title>Produtos - Nadia Bronze</title>
 <link rel="stylesheet" href="../css/produtos.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 
-<h1>Cadastro de Produtos</h1>
+<div class="layout">
 
-<form id="formProduto">
-  <label>Imagem do Produto</label>
-  <div id="areaImagem">
-    <img id="previewImagem" src="" alt="" style="display:none;">
-    <span id="placeholderImagem">Clique para selecionar imagem</span>
-  </div>
-  <input type="file" id="inputImagem" accept="image/*" style="display:none;">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <i class="fa-solid fa-gear"></i> Nadia Bronze
+    </div>
 
-  <label>Nome do Produto</label>
-  <input type="text" id="nome" required>
+    <nav class="menu">
+      <a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+      <a href="produtos.html" class="active"><i class="fa-solid fa-box"></i> Produtos</a>
+      <a href="clientes.html"><i class="fa-solid fa-users"></i> Clientes</a>
+      <a href="financeiro.html"><i class="fa-solid fa-dollar-sign"></i> Financeiro</a>
+      <a href="config.html"><i class="fa-solid fa-gear"></i> Configurações</a>
+    </nav>
 
-  <label>Categoria</label>
-  <select id="categoria" required>
-    <option value="">Selecione</option>
-    <option value="Vestuário">Vestuário</option>
-    <option value="Calçado">Calçado</option>
-    <option value="Outros">Outros</option>
-  </select>
+    <div class="sidebar-footer">
+      <span id="userEmail">walissonregis30@gmail.com</span>
+      <button id="btnSair"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+    </div>
+  </aside>
 
-  <label>Tipo</label>
-  <input type="text" id="tipo" placeholder="Ex: Biquíni, Sandália, Vestido..." required>
+  <!-- CONTEÚDO -->
+  <main class="content">
+    <header class="page-header">
+      <h1>Produtos</h1>
+      <p>Cadastro e gestão dos produtos da loja</p>
+    </header>
 
-  <label>Valor Real (R$)</label>
-  <input type="number" step="0.01" id="valorReal" required>
+    <section class="card form-card">
+      <h2><i class="fa-solid fa-plus"></i> Cadastrar Produto</h2>
 
-  <label>Valor Promocional (R$)</label>
-  <input type="number" step="0.01" id="valorPromo">
+      <form id="formProduto">
+        <div class="form-grid">
 
-  <label>Data Início Promoção</label>
-  <input type="date" id="dataInicio">
+          <div class="campo-imagem">
+            <label>Imagem do Produto</label>
+            <div id="areaImagem">
+              <img id="previewImagem" src="" alt="" style="display:none;">
+              <span id="placeholderImagem">
+                <i class="fa-solid fa-image"></i><br>
+                Clique para selecionar imagem
+              </span>
+            </div>
+            <input type="file" id="inputImagem" accept="image/*" style="display:none;">
+          </div>
 
-  <label>Data Fim Promoção</label>
-  <input type="date" id="dataFim">
+          <div class="campos-texto">
+            <label>Nome do Produto</label>
+            <input type="text" id="nome" required>
 
-  <label>Descrição</label>
-  <textarea id="descricao"></textarea>
+            <label>Categoria</label>
+            <select id="categoria" required>
+              <option value="">Selecione</option>
+              <option value="Vestuário">Vestuário</option>
+              <option value="Calçado">Calçado</option>
+              <option value="Outros">Outros</option>
+            </select>
 
-  <label>Estoque</label>
-  <div id="camposEstoque"></div>
+            <label>Tipo</label>
+            <select id="tipo" required disabled>
+              <option value="">Selecione a categoria primeiro</option>
+            </select>
 
-  <button type="submit">Salvar Produto</button>
-</form>
+            <label>Estoque por Tamanho</label>
+            <div id="camposEstoque">
+              <span class="aviso">Selecione a categoria primeiro</span>
+            </div>
 
-<h2>Produtos Cadastrados</h2>
-<table>
-  <thead>
-    <tr><th>Imagem</th><th>Nome</th><th>Categoria</th><th>Tipo</th><th>Preço</th><th>Ações</th></tr>
-  </thead>
-  <tbody id="listaProdutos"></tbody>
-</table>
+            <div class="row-2">
+              <div>
+                <label>Valor Real (R$)</label>
+                <input type="number" step="0.01" id="valorReal" required>
+              </div>
+              <div>
+                <label>Valor Promocional (R$)</label>
+                <input type="number" step="0.01" id="valorPromo">
+              </div>
+            </div>
 
+            <div class="row-2">
+              <div>
+                <label>Início Promoção</label>
+                <input type="date" id="dataInicio">
+              </div>
+              <div>
+                <label>Fim Promoção</label>
+                <input type="date" id="dataFim">
+              </div>
+            </div>
+
+            <label>Descrição</label>
+            <textarea id="descricao"></textarea>
+
+            <button type="submit"><i class="fa-solid fa-floppy-disk"></i> Salvar Produto</button>
+          </div>
+
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2><i class="fa-solid fa-list"></i> Produtos Cadastrados</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Imagem</th>
+              <th>Nome</th>
+              <th>Categoria</th>
+              <th>Tipo</th>
+              <th>Estoque</th>
+              <th>Preço</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="listaProdutos"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script type="module" src="../js/firebase-config.js"></script>
 <script type="module" src="../js/produtos.js"></script>
 </body>
 </html>
